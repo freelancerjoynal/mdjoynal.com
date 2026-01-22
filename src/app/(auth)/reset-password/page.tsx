@@ -406,7 +406,7 @@ export default function ResetPasswordPage() {
                       whileHover={{ scale: 1.02 }}
                     >
                       <Input
-                        ref={(el) => (inputRefs.current[index] = el)}
+                        ref={(el) => { inputRefs.current[index] = el; }}
                         type="text"
                         inputMode="numeric"
                         value={digit}
