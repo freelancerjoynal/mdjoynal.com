@@ -260,7 +260,7 @@ function OTPForm() {
                       whileHover={{ scale: 1.02 }}
                     >
                       <Input
-                        ref={(el) => (inputRefs.current[index] = el)}
+                        ref={(el) => { inputRefs.current[index] = el; }}
                         type="text"
                         inputMode="numeric"
                         value={digit}
@@ -305,8 +305,6 @@ function OTPForm() {
                   ) : (
                     <p
                       key={countdown}
-                      initial={{ scale: 1.2 }}
-                      animate={{ scale: 1 }}
                       className="text-sm text-gray-700"
                     >
                       Resend in {countdown}s
