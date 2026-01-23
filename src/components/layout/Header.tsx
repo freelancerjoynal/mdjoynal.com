@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, Variants } from 'framer-motion';
 import { Menu, X, ChevronDown, MessageSquare, Phone, Sparkles, Brain, Code2 } from 'lucide-react';
+import Image from 'next/image';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -123,7 +124,15 @@ const Header = () => {
               <div className="relative">
                 <div className="relative w-12 h-12 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-xl flex items-center justify-center overflow-hidden group-hover:shadow-lg group-hover:shadow-blue-500/30 transition-all duration-300">
                   <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
-                  <span className="text-white font-bold text-xl relative z-10">JA</span>
+                  <span className="text-white font-bold text-xl relative z-10">
+                    <Image
+                      src="/images/joynalabedin.jpg"
+                      className='rounded-full'
+                      alt="MD. JOYNAL ABEDIN"
+                      width={40}
+                      height={40}
+                    />
+                  </span>
                 </div>
                 
                 <motion.div 
