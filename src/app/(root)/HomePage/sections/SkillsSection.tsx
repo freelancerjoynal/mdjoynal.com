@@ -1,6 +1,6 @@
 // app/sections/SkillsSection.tsx
 import { Code2, Cpu, Database, Smartphone, Server, Palette } from 'lucide-react';
-import { TechStack } from '../types';
+import { TechStack } from '@/types';
 
 const skillCategories = [
   {

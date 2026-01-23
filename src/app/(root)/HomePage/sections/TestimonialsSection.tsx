@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { Star, Quote, Globe, Briefcase } from 'lucide-react';
-import { Testimonial } from '../types';
+import { Testimonial } from '@/types';
 
 const testimonials: Testimonial[] = [
   {

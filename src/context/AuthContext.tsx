@@ -1,16 +1,17 @@
 "use client";
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { apiFetch } from "@/lib/api";
+import { User, AuthContextType } from "@/types";
 
-const AuthContext = createContext<any>(null);
+const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   const fetchProfile = async () => {
     try {
-      const data = await apiFetch("/auth/profile");
+      const data = await apiFetch<{ user: User }>("/auth/profile");
       setUser(data.user);
     } catch (error) {
       setUser(null);
@@ -33,11 +34,25 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
+  const contextValue: AuthContextType = {
+    user,
+    setUser,
+    loading,
+    logout,
+    refreshUser: fetchProfile,
+  };
+
   return (
-    <AuthContext.Provider value={{ user, setUser, loading, logout, refreshUser: fetchProfile }}>
+    <AuthContext.Provider value={contextValue}>
       {children}
     </AuthContext.Provider>
   );
 };
 
-export const useAuth = () => useContext(AuthContext);
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
+  return context;
+};

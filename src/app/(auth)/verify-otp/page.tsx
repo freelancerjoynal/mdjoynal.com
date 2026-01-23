@@ -4,6 +4,7 @@ import { useState, Suspense, useEffect, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { User } from "@/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -113,17 +114,19 @@ function OTPForm() {
     const endpoint = flow === "signup" ? "/auth/verify" : "/auth/verify-login-otp";
 
     try {
-      const data = await apiFetch(endpoint, {
+      const data = await apiFetch<{ user?: User } | User>(endpoint, {
         method: "POST",
         body: JSON.stringify({ email, otp: otpString }),
       });
 
       console.log("Verification Response:", data);
 
-      if (data && data.user) {
+      if (data && typeof data === 'object' && 'user' in data && data.user) {
         setUser(data.user);
+      } else if (data && typeof data === 'object' && 'user' in data) {
+        setUser(null);
       } else {
-        setUser(data);
+        setUser(data as User);
       }
       
       router.push("/dashboard");

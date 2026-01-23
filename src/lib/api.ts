@@ -2,7 +2,7 @@
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-export const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
+export const apiFetch = async <T = unknown>(endpoint: string, options: RequestInit = {}): Promise<T> => {
   const url = `${API_BASE_URL}${endpoint}`;
 
   let requestOptions: RequestInit = {
@@ -55,5 +55,5 @@ export const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
     throw new Error(data.message || data.error || "Something went wrong");
   }
 
-  return data;
+  return data as T;
 };

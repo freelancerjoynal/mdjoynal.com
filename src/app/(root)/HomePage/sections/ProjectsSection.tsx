@@ -1,6 +1,6 @@
 // app/sections/ProjectsSection.tsx
 import { ExternalLink, Github, Brain, TrendingUp } from 'lucide-react';
-import { Project } from '../types';
+import { Project } from '@/types';
 
 const projects: Project[] = [
   {
@@ -73,7 +73,7 @@ export default function ProjectsSection() {
                   <div className="mb-6">
                     <div className="text-sm font-medium text-gray-700 mb-2">Tech Stack:</div>
                     <div className="flex flex-wrap gap-2">
-                      {project.techStack.map((tech) => (
+                      {project.techStack.map((tech: string) => (
                         <span
                           key={tech}
                           className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm"

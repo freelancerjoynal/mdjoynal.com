@@ -1,6 +1,6 @@
 // app/sections/ExperienceSection.tsx
 import { CheckCircle, Briefcase } from 'lucide-react';
-import { Experience } from '../types';
+import { Experience } from '@/types';
 
 const experiences: Experience[] = [
   {
@@ -89,7 +89,7 @@ export default function ExperienceSection() {
                   </p>
                   
                   <ul className="space-y-2">
-                    {exp.achievements.map((achievement, idx) => (
+                    {exp.achievements.map((achievement: string, idx: number) => (
                       <li key={idx} className="flex items-start gap-2 text-gray-700">
                         <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
                         <span>{achievement}</span>

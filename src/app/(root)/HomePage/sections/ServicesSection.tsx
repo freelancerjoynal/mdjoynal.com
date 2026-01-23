@@ -1,6 +1,6 @@
 // app/sections/ServicesSection.tsx
 import { Brain, Code2, Smartphone } from 'lucide-react';
-import { Service } from '../types';
+import { Service } from '@/types';
 
 const services: Service[] = [
   {
@@ -75,7 +75,7 @@ export default function ServicesSection() {
                 </p>
                 
                 <ul className="space-y-3 mb-8">
-                  {service.features.map((feature) => (
+                  {service.features.map((feature: string) => (
                     <li key={feature} className="flex items-center gap-3">
                       <div className="w-2 h-2 bg-blue-500 rounded-full" />
                       <span className="text-gray-700">{feature}</span>
