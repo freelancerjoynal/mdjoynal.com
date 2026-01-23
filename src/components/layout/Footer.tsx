@@ -1,9 +1,8 @@
-// app/components/Footer.tsx
 'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { 
   Mail, Phone, MapPin, 
   Github, Linkedin, Twitter, 
@@ -46,7 +45,7 @@ const Footer = () => {
     { icon: MapPin, text: 'Dhaka, Bangladesh', href: '#' },
   ];
 
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     
@@ -69,10 +68,12 @@ const Footer = () => {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -83,7 +84,7 @@ const Footer = () => {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { y: 20, opacity: 0 },
     visible: {
       y: 0,
@@ -95,7 +96,7 @@ const Footer = () => {
     }
   };
 
-  const floatVariants = {
+  const floatVariants: Variants = {
     float: {
       y: [0, -10, 0],
       transition: {
@@ -109,7 +110,7 @@ const Footer = () => {
   return (
     <footer className="relative bg-gradient-to-b from-gray-50 to-white border-t border-gray-100">
       {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div 
           className="absolute -top-20 -left-20 w-64 h-64 bg-gradient-to-r from-blue-100/30 to-purple-100/30 rounded-full blur-3xl"
           animate={{ 
@@ -167,7 +168,7 @@ const Footer = () => {
               
               <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
                 Let&apos;s discuss how AI-powered solutions can transform your project.
-                I&apos;m currently accepting new clients for Q1 2024.
+                I&apos;m currently accepting new clients for Q1 2026.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -210,7 +211,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Main Footer Content */}
+        {/* Links Grid */}
         <div className="py-12 px-4">
           <div className="container mx-auto max-w-6xl">
             <motion.div 
@@ -311,7 +312,7 @@ const Footer = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Your email address"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent pr-12"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent pr-12 text-gray-900"
                       required
                     />
                     <motion.button
@@ -333,7 +334,7 @@ const Footer = () => {
                         exit={{ opacity: 0, y: -10 }}
                         className="text-green-600 text-sm"
                       >
-                        🎉 Thanks for subscribing! Check your email.
+                        🎉 Thanks for subscribing!
                       </motion.p>
                     )}
                     {subscriptionStatus === 'error' && (
@@ -343,19 +344,15 @@ const Footer = () => {
                         exit={{ opacity: 0, y: -10 }}
                         className="text-red-600 text-sm"
                       >
-                        Please enter a valid email address.
+                        Please enter a valid email.
                       </motion.p>
                     )}
                   </AnimatePresence>
-                  
-                  <p className="text-xs text-gray-500">
-                    No spam. Unsubscribe anytime. I respect your privacy.
-                  </p>
                 </form>
               </motion.div>
             </motion.div>
 
-            {/* Social Links & Copyright */}
+            {/* Bottom Bar */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -364,7 +361,6 @@ const Footer = () => {
               className="mt-12 pt-8 border-t border-gray-100"
             >
               <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-                {/* Social Links */}
                 <div className="flex items-center gap-4">
                   {socialLinks.map((social, index) => (
                     <motion.a
@@ -372,7 +368,7 @@ const Footer = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:border-blue-200 hover:bg-blue-50 ${social.color} transition-all group`}
+                      className={`w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:border-blue-200 hover:bg-blue-50 ${social.color} transition-all`}
                       whileHover={{ y: -3, scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                     >
@@ -381,18 +377,16 @@ const Footer = () => {
                   ))}
                 </div>
 
-                {/* Copyright */}
                 <div className="text-center md:text-left">
                   <p className="text-gray-600 text-sm">
                     © {new Date().getFullYear()} Md. Joynal Abedin. All rights reserved.
                   </p>
                   <p className="text-gray-500 text-sm mt-1 flex items-center justify-center md:justify-start gap-1">
                     Built with <Heart className="w-4 h-4 text-red-500 fill-red-500" /> using
-                    <span className="font-medium text-gray-700 ml-1">Next.js & Tailwind CSS</span>
+                    <span className="font-medium text-gray-700 ml-1">Next.js & Tailwind</span>
                   </p>
                 </div>
 
-                {/* Back to Top */}
                 <motion.button
                   onClick={scrollToTop}
                   className="group p-3 border border-gray-200 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-colors"
@@ -417,7 +411,7 @@ const Footer = () => {
               transition={{ delay: 0.5, duration: 0.5 }}
               className="mt-8 pt-6 border-t border-gray-100"
             >
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-gray-900">
                 {[
                   { label: 'Projects', value: '200+', color: 'from-blue-500 to-blue-600' },
                   { label: 'Clients', value: '50+', color: 'from-purple-500 to-purple-600' },
@@ -449,7 +443,6 @@ const Footer = () => {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full shadow-xl flex items-center justify-center group"
-        onClick={() => {/* Open AI chat */}}
       >
         <motion.div
           animate={{ rotate: [0, 360] }}
@@ -462,7 +455,7 @@ const Footer = () => {
         />
         <Brain className="w-6 h-6 text-white" />
         <div className="absolute -top-2 -right-2 w-5 h-5 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
-          <span className="text-xs text-white">AI</span>
+          <span className="text-[10px] text-white font-bold">AI</span>
         </div>
       </motion.button>
     </footer>
