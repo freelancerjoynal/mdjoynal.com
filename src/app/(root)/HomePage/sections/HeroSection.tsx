@@ -25,7 +25,7 @@ export default function HeroSection() {
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
               <span className="block text-gray-900">AI-Powered</span>
               <span className="block bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Full-Stack Engineer
+                Full-Stack Developer Modern & Web Architect
               </span>
             </h1>
 
