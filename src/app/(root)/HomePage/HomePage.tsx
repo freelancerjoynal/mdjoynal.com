@@ -9,6 +9,7 @@ import ExperienceSection from './sections/ExperienceSection';
 import TestimonialsSection from './sections/TestimonialsSection';
 import CTASection from './sections/CTASection';
 import FiverrProfileSection from './sections/FiverrProfileSection';
+import FiverrReviewsSection from './sections/FiverrReviewsSection';
 
 export const metadata: Metadata = {
   title: 'Md. Joynal Abedin | AI-Powered Full-Stack Engineer',
@@ -58,6 +59,7 @@ export default function HomePage() {
     <main className="min-h-screen">
       <HeroSection />
       <FiverrProfileSection />
+      <FiverrReviewsSection/>
       <SkillsSection />
       <StatsSection />
       <ServicesSection />

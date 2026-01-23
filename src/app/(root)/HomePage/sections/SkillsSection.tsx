@@ -1,92 +1,106 @@
-// app/sections/SkillsSection.tsx
-import { Code2, Cpu, Database, Smartphone, Server, Palette } from 'lucide-react';
-import { TechStack } from '@/types';
+// app/sections/SkillsSection.tsx - Minimalist Version
+import { Code2, Server, Database, Smartphone, Zap } from 'lucide-react';
 
-const skillCategories = [
+const skills = [
   {
-    title: 'Frontend Mastery',
+    category: 'Frontend',
     icon: Code2,
-    skills: ['React.js', 'Next.js', 'TypeScript', 'Tailwind CSS', 'React Native'],
-    color: 'from-blue-500 to-cyan-500',
+    color: 'blue',
+    items: ['React.js', 'Next.js', 'TypeScript', 'Tailwind CSS', 'HTML5/CSS3', 'JavaScript'],
   },
   {
-    title: 'Backend Systems',
+    category: 'Backend',
     icon: Server,
-    skills: ['Node.js', 'Express.js', 'Laravel', 'Python', 'REST APIs'],
-    color: 'from-green-500 to-emerald-500',
+    color: 'green',
+    items: ['Node.js', 'Express.js', 'Laravel', 'REST APIs', 'Authentication', 'Server Setup'],
   },
   {
-    title: 'Databases',
+    category: 'Database',
     icon: Database,
-    skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Prisma'],
-    color: 'from-purple-500 to-pink-500',
+    color: 'purple',
+    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Database Design', 'Data Modeling'],
   },
   {
-    title: 'AI & Machine Learning',
-    icon: Cpu,
-    skills: ['OpenAI API', 'LangChain', 'GPT-4', 'AI Agents', 'Vector Stores'],
-    color: 'from-orange-500 to-red-500',
-  },
-  {
-    title: 'Mobile Development',
+    category: 'Mobile',
     icon: Smartphone,
-    skills: ['React Native', 'iOS/Android', 'Expo', 'Mobile UI/UX', 'PWA'],
-    color: 'from-indigo-500 to-purple-500',
-  },
-  {
-    title: 'DevOps & Tools',
-    icon: Palette,
-    skills: ['Docker', 'AWS', 'Git', 'CI/CD', 'Vercel'],
-    color: 'from-yellow-500 to-orange-500',
+    color: 'orange',
+    items: ['React Native', 'iOS & Android', 'Mobile UI/UX', 'App Deployment'],
   },
 ];
 
 export default function SkillsSection() {
+  const colorClasses = {
+    blue: 'bg-blue-100 text-blue-600 border-blue-200',
+    green: 'bg-green-100 text-green-600 border-green-200',
+    purple: 'bg-purple-100 text-purple-600 border-purple-200',
+    orange: 'bg-orange-100 text-orange-600 border-orange-200',
+  };
+
   return (
-    <section id="skills" className="py-20 px-4">
+    <section id="skills" className="py-20 px-4 bg-white">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-12">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <Zap className="w-12 h-12 text-blue-600 mx-auto mb-4" />
           <h2 className="text-4xl font-bold text-gray-900 mb-4">
-            Technical Expertise
+            Development Skills
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Comprehensive toolkit for modern, scalable applications with AI integration
+          <p className="text-gray-600 text-lg">
+            Full-stack capabilities for building complete applications
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category) => (
-            <div
-              key={category.title}
-              className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm hover:shadow-xl transition-shadow duration-300"
-            >
-              <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-r ${category.color} mb-4`}>
-                <category.icon className="w-6 h-6 text-white" />
-              </div>
-              
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
-                {category.title}
-              </h3>
-              
-              <div className="space-y-3">
-                {category.skills.map((skill) => (
-                  <div key={skill} className="flex items-center justify-between">
-                    <span className="text-gray-700">{skill}</span>
-                    <div className="flex items-center">
-                      {[...Array(5)].map((_, i) => (
-                        <div
-                          key={i}
-                          className={`w-2 h-2 rounded-full mx-0.5 ${
-                            i < 4 ? 'bg-blue-500' : 'bg-gray-300'
-                          }`}
-                        />
-                      ))}
+        {/* Simple Skills Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {skills.map((skill) => {
+            const Icon = skill.icon;
+            
+            return (
+              <div key={skill.category} className="text-center">
+                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl ${colorClasses[skill.color as keyof typeof colorClasses]} mb-6`}>
+                  <Icon className="w-8 h-8" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4">
+                  {skill.category}
+                </h3>
+                <div className="space-y-3">
+                  {skill.items.map((item) => (
+                    <div key={item} className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                      <span className="text-gray-700">{item}</span>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
+        </div>
+
+        {/* Additional Skills */}
+        <div className="mt-16 text-center">
+          <h3 className="text-2xl font-bold text-gray-900 mb-8">Additional Skills</h3>
+          <div className="flex flex-wrap justify-center gap-4">
+            {[
+              'Git & GitHub',
+              'VS Code',
+              'Docker',
+              'Vercel',
+              'Postman',
+              'Figma',
+              'Linux',
+              'Agile',
+              'REST APIs',
+              'Testing',
+              'Deployment',
+              'Security',
+            ].map((skill) => (
+              <span
+                key={skill}
+                className="px-5 py-3 bg-white border border-gray-300 text-gray-700 rounded-lg hover:border-blue-300 hover:text-blue-600 transition-colors"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

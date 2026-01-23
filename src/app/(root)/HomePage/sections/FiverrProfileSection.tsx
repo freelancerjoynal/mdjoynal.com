@@ -48,18 +48,14 @@ export default function FiverrProfileSection() {
                   <div className="w-24 h-24 rounded-2xl overflow-hidden border-4 border-white shadow-lg">
                     {/* Replace with your actual image */}
                     <div className="w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-                      <Image src={'/images/joynalabedin.jpg'} width={100} height={100} alt='JA' />
-                    </div>
-                    {/* 
-                    If you have actual image:
-                    <Image
-                      src="/your-picture.jpg"
+                      <Image 
+                      src={'/images/joynalabedin.jpg'} 
                       alt="Md. Joynal Abedin"
                       width={96}
                       height={96}
                       className="w-full h-full object-cover"
-                    />
-                    */}
+                       />
+                    </div>
                   </div>
                   <div className="absolute -bottom-2 -right-2 w-10 h-10 bg-green-500 rounded-full border-4 border-white flex items-center justify-center shadow-lg">
                     <Award className="w-5 h-5 text-white" />
